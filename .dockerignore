@@ -1,0 +1,10 @@
+# Deny everything by default
+*
+
+# Explicitly allow ONLY audited production runtime files
+!fusion_public_mcp.py
+!http_server.py
+!data/
+!data/rights_manifest.json
+!data/schema.sql
+!data/fusion_public_v21.db
