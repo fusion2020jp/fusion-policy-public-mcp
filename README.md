@@ -1,4 +1,4 @@
-# fusion-policy-public-mcp (v2.1.3 — Self-hosted preview)
+# fusion-policy-public-mcp (公開MCP v2.3.0 / 自己ホスト版 v2.1.3)
 
 日本のフュージョンエネルギー（核融合）政策に関する公開一次資料を検索・引用するための、ゼロ依存・読み取り専用・ステートレス MCP (Model Context Protocol) サーバーです。
 
@@ -8,7 +8,17 @@
 
 ## 公開方針・現在の状態
 
-本リポジトリは自己ホスト型のコード・一次資料目録を提供するリリース候補です。運営者によるリモートMCPエンドポイント、クラウドホスティング、有料サービスは提供しません。利用者は自分のPCでローカル実行できます。実際の検索には公開用SQLite DBが必要です。自己ホスト用配布アーカイブには監査済み公開用DBを同梱します。ソースコード用アーカイブおよびGit履歴にはDBを含めません。原本・内部調査資料はどちらにも収録しません。
+### 公開リモートMCP（無料・認証なし）
+
+- MCP URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp`
+- 接続方式: Streamable HTTP / 認証なし（APIキー・OAuth不要）
+- [稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [サポート](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
+
+Cloudflare Workers + D1 の無料枠で試験公開しています。全10ツールは読み取り専用です。大量アクセス対策のため、全体・接続元別の利用制限、検索負荷制限を適用しています。HTTP 429 の場合は Retry-After に従ってください。継続稼働は保証しません。ChatGPT公式ディレクトリには未登録です。
+
+### 自己ホスト版（従来の配布物）
+
+利用者は自分のPCでローカル実行できます。ローカル検索には公開用SQLite DBが必要です。自己ホスト用配布アーカイブには監査済み公開用DBを同梱します。ソースコード用アーカイブおよびGit履歴にはDBを含めません。原本・内部調査資料はどちらにも収録しません。
 
 ---
 
@@ -46,7 +56,7 @@ $env:PORT = "8080"
 python http_server.py
 ```
 
-起動後、同一マシンに限り `http://127.0.0.1:8080/mcp` で接続できます。stdio対応MCPクライアントは `python fusion_public_mcp.py` をコマンドとし、同じ2つのDB環境変数を設定してください。トンネルやインターネット向け公開は行わないでください。ChatGPT公式ディレクトリには未登録です。
+起動後、同一マシンに限り `http://127.0.0.1:8080/mcp` で接続できます。stdio対応MCPクライアントは `python fusion_public_mcp.py` をコマンドとし、同じ2つのDB環境変数を設定してください。自己ホスト版をこのままトンネルやインターネットに公開しないでください。リモート接続には上記の公開MCPを使用できます。
 
 ## ローカル実行・検証
 
