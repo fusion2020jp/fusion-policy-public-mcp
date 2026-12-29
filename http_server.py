@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stateless Streamable HTTP MCP v2.1.1 Server (zero external dependencies, Cloud Run ready).
+Stateless Streamable HTTP MCP server (zero external dependencies, local self-hosting).
 
 Hardening in v2.1.1:
   - MCP 2025-06-18 single JSON-RPC message enforcement (rejects JSON-RPC batch arrays under
@@ -149,22 +149,10 @@ def _render_home_page() -> bytes:
 def _render_privacy_page() -> bytes:
     body = """
     <h1>プライバシーポリシー (Privacy Policy)</h1>
-    <p>最終更新日: 2026-12-29</p>
-    <h2>1. 運営者・お問い合わせ・訂正/削除申出窓口</h2>
-    <ul>
-      <li><strong>運営者名義</strong>: 公開前承認時に確定（正式公開時に実名義または運営団体名を記載します）。</li>
-      <li><strong>問い合わせ・訂正/削除申出手段</strong>: 正式公開時に実対応可能なサポート窓口（<code>/support</code> および公開リポジトリの所定窓口）を設置・記載します。</li>
-    </ul>
-    <h2>2. アプリケーションログとホスティング基盤ログの区別</h2>
-    <ul>
-      <li>本MCPサーバーは読み取り専用であり、ユーザー登録・認証・Cookie・トラッキングを行いません。</li>
-      <li><strong>アプリケーション層</strong>では、検索クエリ本文、プロンプト内容、およびクライアントの生のIPアドレスを保存しません。</li>
-      <li><strong>ホスティング基盤層</strong>（Google Cloud Run 等）が自動的に記録する標準リクエストログには、アクセス日時、HTTPメソッド、パス、ステータスコード、レイテンシ、送信元IPアドレス等が含まれ得ます。これらはクラウド事業者の実設定（既定保持期間30日等）に従い、障害対応・不正利用防止の目的で保持されます。</li>
-    </ul>
-    <h2>3. 委託先・第三者提供</h2>
-    <p>本サービスは Google Cloud（Cloud Run 等）のマネージド基盤上で稼働します。法令に基づく場合を除き、ログを第三者へ販売・提供することはありません。</p>
-    <h2>4. 収録データ内の個人情報</h2>
-    <p>収録対象は公的機関が一般公開した会議資料・公式議事録に限定し、非公表の個人情報・個人連絡先は除外しています。訂正・削除の申出があった場合は、確認のうえ速やかに対応します。</p>
+    <p>最終更新日: 2026-12-30</p>
+    <p>本プロジェクトはソフトウェアと公開資料DBを配布し、公開MCPエンドポイントを運営しません。各利用者が自己ホストするインスタンスの運営者となります。資料訂正・プライバシーに関する連絡は、機微情報を含めずリポジトリのIssue窓口へお願いします。専用サポートエンドポイントは提供しません。</p>
+    <p>本ソフトウェアは読み取り専用であり、ユーザー登録・認証・Cookie・トラッキングを行いません。検索クエリ本文、プロンプト内容、生のIPアドレスを保存せず、管理者にテレメトリを送信しません。独立した運営者が別途ホスティングやプロキシを利用する場合、そのログ・通知・データ取扱いは当該運営者の責任です。本リリースは外部ホスティングを提供・サポートしません。</p>
+    <p>公開された政策資料・公式議事録を収録します。非公開の調査資料は除外していますが、原典に含まれる公的な氏名や政府の公開連絡先等が含まれる場合があります。権利目録と原典をご確認ください。</p>
     """
     return _render_html_page("Privacy Policy", body)
 
@@ -519,7 +507,7 @@ class MCPHttpHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     verify_db_startup()
-    host = os.environ.get("HOST", "0.0.0.0")
+    host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8080"))
     server = ReusableThreadingHTTPServer((host, port), MCPHttpHandler)
 

@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 SERVER_NAME = "fusion-policy-public-mcp"
-SERVER_VERSION = "2.1.2"
+SERVER_VERSION = "2.1.3"
 DB_SCHEMA_VERSION = "2.1.1"
 
 DB_PATH = Path(

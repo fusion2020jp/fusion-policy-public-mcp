@@ -1,20 +1,10 @@
-# Privacy Policy
+# Privacy Policy — Self-hosted software
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
-This document matches the `/privacy` endpoint served by `http_server.py`.
+The project distributes software and a curated public database; it does not operate a public MCP endpoint. Each self-hosting user operates their own instance.
 
-## 1. Operator & Contact / Correction-Deletion Procedure
-- **Operator**: To be finalized upon formal publication approval (before public launch and directory submission).
-- **Contact / Correction & Deletion Requests**: A live support endpoint (`/support`) and public repository contact channel will be established and published prior to external launch. Requests regarding personal data or source corrections will be reviewed and addressed promptly.
-
-## 2. Application Logs vs. Hosting Platform Logs
-- This MCP server is read-only and requires no user registration, authentication, cookies, or client-side tracking.
-- **Application layer**: Does **not** log or persist search query text, prompt contents, or raw client IP addresses.
-- **Hosting platform layer (Google Cloud Run, etc.)**: Standard infrastructure HTTP request logs generated automatically by the cloud provider may include timestamps, HTTP methods, request paths, status codes, latencies, and source IP addresses. Retention periods (e.g., Cloud Logging default 30 days) and processors (Google Cloud) follow the actual cloud project configuration and are used strictly for operational reliability and abuse prevention.
-
-## 3. Third-Party Sharing
-No logs or usage data are sold or shared with third parties except as required by law or standard cloud hosting operations.
-
-## 4. Personal Data in Indexed Primary Sources
-Indexed records are strictly limited to publicly released government policy documents and official meeting minutes. Unpublished personal data and non-official personal contact details are excluded.
+- Source corrections or privacy concerns may be reported via repository issues without including sensitive information. No dedicated support endpoint is provided.
+- The application is read-only and does not require registration, authentication, cookies or tracking. It does not log or persist search query text, prompts or raw client IP addresses, or send telemetry to the maintainer.
+- Independent operators using other hosting or proxy infrastructure are responsible for its logging, notices and data handling. External hosting is not provided or supported in this release.
+- The dataset contains publicly issued policy materials and official meeting minutes. Unpublished private materials are excluded; official names and published government contact details may occur in original texts. Consult the rights manifest and original publications.
