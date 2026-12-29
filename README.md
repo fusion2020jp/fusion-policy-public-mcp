@@ -1,4 +1,4 @@
-# fusion-policy-public-mcp (公開MCP v2.3.0 / 自己ホスト版 v2.1.3)
+# fusion-policy-public-mcp (公開MCP v2.4.0 / 自己ホスト版 v2.1.3)
 
 日本のフュージョンエネルギー（核融合）政策に関する公開一次資料を検索・引用するための、ゼロ依存・読み取り専用・ステートレス MCP (Model Context Protocol) サーバーです。
 
@@ -15,6 +15,10 @@
 - [稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [サポート](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
 
 Cloudflare Workers + D1 の無料枠で試験公開しています。全10ツールは読み取り専用です。大量アクセス対策のため、全体・接続元別の利用制限、検索負荷制限を適用しています。HTTP 429 の場合は Retry-After に従ってください。継続稼働は保証しません。ChatGPT公式ディレクトリには未登録です。
+
+### 標準出力（公開MCP v2.4.0）
+
+政策調査・検証時には、① 検索結果の概要、② 政策決定・発言の時系列、③ 重要発言の原文抜粋、④ 検証上の留保、を標準とします。日付種別、会議・資料名、発言者・所属、抽出原文、公式URL、頁・索引単位、発言／資料IDを独立した項目で返却します。検索結果には Markdown レポート（`report_markdown`）も付与します。書誌情報のみの資料には原文を付けず、HTMLの頁番号は物理頁ではなく索引単位です。発言と正式決定は区別してください。最終的なチャット表示は使用するクライアントの動作・指示に依存します。
 
 ### 自己ホスト版（従来の配布物）
 
