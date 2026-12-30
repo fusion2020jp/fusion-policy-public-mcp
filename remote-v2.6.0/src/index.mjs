@@ -1,7 +1,10 @@
 import {guard,PublicQuota} from './quota.mjs';
 export {PublicQuota};
 import {TOOLS,NOTICE,ATTRIBUTION,DATE_LABELS,DOC_UNITS} from './tools.mjs';
-const VERSION='2.6.0', PROTO=['2025-06-18','2025-03-26','2024-11-05'];
+const VERSION='2.6.1', PROTO=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
+const LEGACY_DEFAULT='2025-06-18';
+const GEMINI_ORIGIN='https://gemini.google.com';
+const MCP_PATHS=new Set(['/mcp','/mcp/gemini']);
 const URL_NOTICE='https://www.digital.go.jp/resources/open_data/public_data_license_v1.0';
 const allowedOrigins=new Set(['https://chatgpt.com','https://chat.openai.com']);
 const schemas=new Map(TOOLS.map(t=>[t.name,t.inputSchema]));
@@ -201,20 +204,20 @@ const err=(id,code,message)=>({jsonrpc:'2.0',id,error:{code,message}});
 const ok=(id,result)=>({jsonrpc:'2.0',id,result});
 const WEIGHTS=Object.freeze({search:8,fetch:1,get_document_page:1,get_source_metadata:2,search_documents:6,search_utterances:4,list_speakers:4,list_categories:4,get_timeline:8,verify_claim:8});
 const allowedMethod=new Set(['initialize','ping','tools/list','tools/call']);
-async function rpc(req,db){
+async function rpc(req,db,{gemini=false}={}){
  if(!obj(req)||req.jsonrpc!=='2.0'||typeof req.method!=='string'||(Object.hasOwn(req,'id')&&!(typeof req.id==='string'||Number.isSafeInteger(req.id))))return err(null,-32600,'Invalid request');
  if(!Object.hasOwn(req,'id'))return null;
  const {id,method}=req,p=req.params??{};
  if(!obj(p))return err(id,-32602,'Invalid parameters');
  if(!allowedMethod.has(method))return err(id,-32601,'Method not found');
- if(method==='initialize')return ok(id,{protocolVersion:PROTO.includes(p.protocolVersion)?p.protocolVersion:PROTO[0],capabilities:{tools:{listChanged:false}},serverInfo:{name:'fusion-policy-public-mcp',version:VERSION},instructions:REPORT_INSTRUCTIONS});
+ if(method==='initialize')return ok(id,{protocolVersion:PROTO.includes(p.protocolVersion)?p.protocolVersion:(gemini?PROTO[0]:LEGACY_DEFAULT),capabilities:{tools:{listChanged:false}},serverInfo:{name:'fusion-policy-public-mcp',version:VERSION},instructions:REPORT_INSTRUCTIONS});
  if(method==='ping')return ok(id,{});
- if(method==='tools/list')return ok(id,{tools:TOOLS});
+ if(method==='tools/list')return ok(id,{tools:gemini?TOOLS.map(t=>({...t,description:t.description.replaceAll(' + structuredContent','')})):TOOLS});
  if(typeof p.name!=='string'||!schemas.has(p.name))return err(id,-32602,'Unknown tool');
  let value;
  try {value=await runTool(db,p.name,Object.hasOwn(p,'arguments')?p.arguments:{}); if(['search','search_documents','search_utterances','get_timeline','verify_claim'].includes(p.name))value.report_markdown=makeReport(value);}
  catch(e){return ok(id,{isError:true,content:[{type:'text',text:e instanceof RangeError?e.message:'Database unavailable or quota exceeded'}]});}
- return ok(id,{isError:false,structuredContent:value,content:[{type:'text',text:JSON.stringify(value)}]});
+ return ok(id,{isError:false,...(gemini?{}:{structuredContent:value}),content:[{type:'text',text:JSON.stringify(value)}]});
 }
 async function readBody(request){
  const len=request.headers.get('Content-Length');if(len&&(!/^\d+$/.test(len)||+len>65536))throw new Error('too large');
@@ -233,24 +236,32 @@ const docs={
  '/support':'サポート・誤りの報告: https://github.com/fusion2020jp/fusion-policy-public-mcp/issues',
  '/terms':'資料の著作権は各発行者に帰属します。原典確認が必要です。第三者権利資料は書誌情報のみ。証拠検索は真偽や適法性の判定ではありません。無料枠保護の利用制限があり、継続稼働は保証されません。'
 };
-export default {async fetch(request,env){
+async function handle(request,env){
  const path=new URL(request.url).pathname.replace(/\/$/,'')||'/',method=request.method;
  if(method==='GET'&&Object.hasOwn(docs,path))return new Response(docs[path],{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
  if(method==='GET'&&path==='/.well-known/openai-apps-challenge')return env.OPENAI_APPS_CHALLENGE?new Response(env.OPENAI_APPS_CHALLENGE,{headers:{'Content-Type':'text/plain; charset=utf-8'}}):json({error:'not found'},404);
- if(path!=='/mcp'&&path!=='/health')return json({error:'not found'},404);
- const publicMode=env.PUBLIC_MODE==='1';
+ const publicMode=env.PUBLIC_MODE==='1',gemini=path==='/mcp/gemini';
+ if((!MCP_PATHS.has(path)&&path!=='/health')||(gemini&&!publicMode))return json({error:'not found'},404);
  if(publicMode&&!env.PUBLIC_QUOTA)return json({error:'quota unavailable'},503);
  if(!publicMode){
  if(!env.MCP_TOKEN||env.MCP_TOKEN.length<32)return json({error:'not configured'},503);
  if(!(await tokenMatches(request.headers.get('Authorization')||'',env.MCP_TOKEN)))return json({error:'unauthorized'},401,{'WWW-Authenticate':'Bearer'});
  }
- const origin=request.headers.get('Origin');if(origin&&!allowedOrigins.has(origin))return json({error:'forbidden origin'},403);
+ const origin=request.headers.get('Origin');if(origin&&!allowedOrigins.has(origin)&&!(publicMode&&MCP_PATHS.has(path)&&origin===GEMINI_ORIGIN))return json({error:'forbidden origin'},403);
  if(path==='/health'&&method==='GET'){
   if(publicMode){const denied=await guard(request,env,4);if(denied)return denied;}
   // Counts are queried, not taken on trust from the import manifest.
   try{const r=await one(env.DB,"SELECT (SELECT COUNT(*) FROM documents) AS documents,(SELECT COUNT(*) FROM pages) AS pages,(SELECT COUNT(*) FROM utterances) AS utterances,(SELECT COUNT(*) FROM documents WHERE publication_level='metadata_only') AS metadata_only,(SELECT COUNT(*) FROM glossary_entries) AS glossary_entries");return json({status:'ok',version:VERSION,...r});}catch{return json({status:'unavailable'},503);}
  }
- if(path!=='/mcp')return json({error:'method not allowed'},405);
+ if(!MCP_PATHS.has(path))return json({error:'method not allowed'},405);
+ if(method==='OPTIONS'&&publicMode&&origin){
+  const requested=request.headers.get('Access-Control-Request-Method');
+  if(!['POST','GET','DELETE'].includes(requested))return json({error:'method not allowed'},405);
+  const allowed=new Set(['accept','content-type','mcp-protocol-version','mcp-session-id','last-event-id']);
+  const headers=(request.headers.get('Access-Control-Request-Headers')||'').split(',').map(h=>h.trim().toLowerCase()).filter(Boolean);
+  if(headers.some(h=>!allowed.has(h)))return json({error:'forbidden request header'},403);
+  return new Response(null,{status:204,headers:{'Access-Control-Allow-Methods':'POST, GET, DELETE','Access-Control-Allow-Headers':'Accept, Content-Type, MCP-Protocol-Version, MCP-Session-Id, Last-Event-ID','Access-Control-Max-Age':'600','Vary':'Origin, Access-Control-Request-Method, Access-Control-Request-Headers'}});
+ }
  if(method==='GET'||method==='DELETE')return new Response(null,{status:method==='GET'?405:204,headers:{Allow:'POST, DELETE'}});
  if(method!=='POST')return json({error:'method not allowed'},405);
  const protocol=request.headers.get('MCP-Protocol-Version');if(protocol&&!PROTO.includes(protocol))return json(err(null,-32600,'Unsupported protocol version'),400);
@@ -259,9 +270,22 @@ export default {async fetch(request,env){
  let req;try{req=JSON.parse(body);}catch{return json(err(null,-32700,'Invalid JSON'),400);}
  if(Array.isArray(req))return json(err(null,-32600,'Batches not supported'),400);
  if(publicMode){const weight=Object.hasOwn(WEIGHTS,req?.params?.name)&&req?.method==='tools/call'?WEIGHTS[req.params.name]:1;const denied=await guard(request,env,weight);if(denied)return denied;}
- const result=await rpc(req,env.DB);if(result===null)return new Response(null,{status:202});
+ const result=await rpc(req,env.DB,{gemini});if(result===null)return new Response(null,{status:202});
  const accept=request.headers.get('Accept')||'application/json';
  if(accept.includes('text/event-stream')&&!accept.includes('application/json'))return new Response('event: message\ndata: '+JSON.stringify(result)+'\n\n',{headers:{'Content-Type':'text/event-stream','Cache-Control':'no-store'}});
  return json(result);
+}
+export default {async fetch(request,env){
+ const response=await handle(request,env);
+ const origin=request.headers.get('Origin'),path=new URL(request.url).pathname.replace(/\/$/,'')||'/';
+ // Browser access is restricted to known origins and public MCP routes only.
+ if(env.PUBLIC_MODE==='1'&&MCP_PATHS.has(path)&&origin&&(allowedOrigins.has(origin)||origin===GEMINI_ORIGIN)){
+  const headers=new Headers(response.headers);
+  headers.set('Access-Control-Allow-Origin',origin);
+  if(!headers.has('Vary'))headers.set('Vary','Origin');
+  return new Response(response.body,{status:response.status,headers});
+ }
+ return response;
 }};
 export {runTool};
+

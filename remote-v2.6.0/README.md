@@ -13,3 +13,12 @@
 - 無料枠保護のため重み付き日次・分次・接続元別制限を設けています。上限時は利用停止・429応答となる場合があります。費用発生設定への変更は行っていません。
 
 ライセンス・利用条件はリポジトリの [LICENSE](../LICENSE) と [TERMS.md](../TERMS.md) を参照。
+
+## v2.6.1 互換性修正（デプロイ後に有効）
+
+- ChatGPT: 既存の `/mcp` と JSONテキスト + structuredContent を維持。
+- Gemini: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp/gemini`（認証不要）。Google側が structuredContent を未対応とするため、同じ検索結果を JSON TextContent のみで返す。既存URLも新プロトコルに対応する。
+- MCP 2025-11-25 を追加し、従来のプロトコルを保持。公開MCPのみ Gemini の明示Originと限定CORSを許可。不明Origin、非公開モードの認証、クォータは維持する。
+- データ・ツール入力スキーマ・証拠出力・権利区分は変更しない。
+- DBなしの互換性回帰テスト: `node tests/compat.mjs`、`node tests/quota.mjs`。
+- Geminiアカウント・提供地域に起因する制限まではサーバーで解消できない。

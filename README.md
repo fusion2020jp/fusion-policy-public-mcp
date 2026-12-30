@@ -1,4 +1,4 @@
-# fusion-policy-public-mcp (公開MCP v2.6.0 / 自己ホスト版 v2.1.3)
+# fusion-policy-public-mcp (公開MCP v2.6.1 / 自己ホスト版 v2.1.3)
 
 日本のフュージョンエネルギー（核融合）政策に関する公開一次資料を検索・引用する読み取り専用・ステートレス MCP (Model Context Protocol) サーバーです。公開リモート版は Cloudflare Workers + D1、従来の自己ホスト版は Python 標準ライブラリで動作します。
 
@@ -10,7 +10,8 @@
 
 ### 公開リモートMCP（無料・認証なし）
 
-- MCP URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp`
+- MCP URL (ChatGPT・従来クライアント): `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp`
+- Gemini向け接続URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp/gemini`（MCP 2025-11-25、JSON TextContentのみ。サーバー側の本番テスト済み。Geminiアプリ上での接続は利用者のアカウント・提供地域にも依存。）
 - 接続方式: Streamable HTTP / 認証なし（APIキー・OAuth不要）
 - [稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [サポート](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
 
