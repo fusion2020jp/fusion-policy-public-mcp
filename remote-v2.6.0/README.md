@@ -1,0 +1,15 @@
+# Public remote MCP v2.6.0
+
+公開リモートMCP（2026-12-30）。現在のサービス: https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp
+
+- Cloudflare Workers + D1 の無料枠、認証なし、読み取り専用。
+- `src/` は本番使用コード。 `wrangler.jsonc.example` は識別子を除いた設定例。
+- `rights_manifest.json` と `rights_manifest.csv` は公開用762文書の権利・来歴目録。JSONは内容を変えずコンパクト化。
+- `schema.sql` は元の公開SQLiteスキーマ、`scripts/export_d1.py` は監査済みSQLiteからD1向け許可テーブルのみをエクスポートする変換スクリプト（NFKC検索列を追加）。
+- DB・原本・秘密情報・非公開資料は含みません。従来の自己ホスト版v2.1.3のDBとは互換ではありません。
+- 公開用DBのSHA-256: `a20c4d2f332e870151930ca267ee0e4ff49436c9c297060dafca444f1db34463`。
+- 発言者名は会議別名簿で照合。不明な帰属・所属は未確認表示。議事録の抽出テキストはOCR・文字化け等の限界があり、必ず公式原典を確認してください。
+- 全10ツールのローカル検証、D1投入後の件数・権利区分・修正例検証、本番Health・initialize・tools/list・発言者・旧ID拒否・公式用語・書誌のみの原文非収録のスモークテストを実施。
+- 無料枠保護のため重み付き日次・分次・接続元別制限を設けています。上限時は利用停止・429応答となる場合があります。費用発生設定への変更は行っていません。
+
+ライセンス・利用条件はリポジトリの [LICENSE](../LICENSE) と [TERMS.md](../TERMS.md) を参照。
