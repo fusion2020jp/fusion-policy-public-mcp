@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.1] - 2027-01-02 (Public remote / local self-host data sync)
+
+- Removed 6 market_announcements metadata-only records; 756 documents, 7,181 pages, 2,957 utterances and 500 glossary terms.
+- Updated data/ to match public remote; preserved earlier v2.1.3 release.
+- Prepared Python/SQLite self-host v2.6.1 with loopback-only HTTP and updated common data; local tests passed (D1-only test skipped). DB-containing release ZIP not yet attached.
+- Gemini compatibility endpoint and Colab notebook documented; remote hosting settings unchanged.
+
 ## [2.1.3] - 2026-12-30 (Self-hosted preview)
 
 - Removed provider-specific deployment instructions and corrected privacy notices for self-hosting.

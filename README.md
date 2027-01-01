@@ -1,119 +1,62 @@
-# fusion-policy-public-mcp (公開MCP v2.6.1 / 自己ホスト版 v2.1.3)
+# Fusion Policy Public MCP — v2.6.1
 
-日本のフュージョンエネルギー（核融合）政策に関する公開一次資料を検索・引用する読み取り専用・ステートレス MCP (Model Context Protocol) サーバーです。公開リモート版は Cloudflare Workers + D1、従来の自己ホスト版は Python 標準ライブラリで動作します。
+日本のフュージョンエネルギー（核融合）政策の公開一次資料を検索・引用する、独立した非公式の読み取り専用MCPです。政府の公式サービスではありません。政策判断・評価の前に一次資料を確認するための検索基盤です。
 
-> **非公式サービス・編集表記に関する明示**  
-> 本プロジェクトおよび各利用者が起動するMCPサーバーは独立した非公式の検索ツールであり、内閣府・文部科学省・経済産業省・財務省その他の公的機関が運営する公式サービスではありません。  
-> `full_text` 資料は各府省庁の公式利用規約（公共データ利用規約第1.0版等）に基づき原典からテキストを抽出・整形して収録したものであり、原本そのものではなく図表・レイアウトの省略や抜粋を含む場合があります。重要な事実は必ず出典の公式URLをご確認ください。
+## すぐに検索する
 
-## 公開方針・現在の状態
+- **[Google Colabで検索を始める](https://colab.research.google.com/github/fusion2020jp/fusion-policy-public-mcp/blob/main/notebooks/fusion_policy_search.ipynb)**：コードのコピー、MCP登録、APIキー不要。検索方法、キーワード、最大件数を指定して実行。
+- **ChatGPT**：[Plugins](https://chatgpt.com/plugins) の追加メニューからカスタムMCPサーバーを追加。接続タイプ「サーバーURL」、認証「認証なし」。新規チャットで @ から選択。利用可否はアカウント・ワークスペース設定によります。[公式手順](https://developers.openai.com/api/docs/guides/custom-mcp-server)
+  - URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp`
+- **Gemini**：ウェブ版の設定 → Connected Apps → Custom apps で下記URLを指定（認証情報不要）。接続後、チャットで @ から選択。提供地域、年齢、アカウント、履歴設定等の条件があります。Googleの公式案内では米国・英語対応等の制限があるため、日本から利用できるとは限りません。[公式手順](https://support.google.com/gemini/answer/17209137)
+  - URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp/gemini`
 
-### 公開リモートMCP（無料・認証なし）
+ChatGPT・Gemini・Colabで2027-01-02に検索を実機確認した記録があります。同じ議事録検索（2030年代 発電実証、上限3件）で同じ3発言を取得しました。ChatGPT公式アプリディレクトリへの登録・審査は未実施です。
 
-- MCP URL (ChatGPT・従来クライアント): `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp`
-- Gemini向け接続URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp/gemini`（MCP 2025-11-25、JSON TextContentのみ。サーバー側の本番テスト済み。Geminiアプリ上での接続は利用者のアカウント・提供地域にも依存。）
-- 接続方式: Streamable HTTP / 認証なし（APIキー・OAuth不要）
-- [稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [サポート](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
+[稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [お問い合わせ・訂正](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
 
-Cloudflare Workers + D1 の無料枠で試験公開しています。全10ツールは読み取り専用です。大量アクセス対策のため、全体・接続元別の利用制限、検索負荷制限を適用しています。HTTP 429 の場合は Retry-After に従ってください。継続稼働は保証しません。ChatGPT公式ディレクトリには未登録です。
+## 現行の公開データ（v2.6.1）
 
-### Google Colabで検索（コードのコピー不要）
-
-[**Google Colabで検索ノートブックを開く**](https://colab.research.google.com/github/fusion2020jp/fusion-policy-public-mcp/blob/main/notebooks/fusion_policy_search.ipynb) · [ノートブックのソース](notebooks/fusion_policy_search.ipynb)
-
-検索方法（議事録の発言・資料横断・公式用語集・IDから原文確認）とキーワード・件数を選び、検索セルの ▶ を押してください。初回はGoogleアカウントへのログインやランタイム接続が必要な場合があります。MCPの登録・APIキー・追加パッケージは不要です。生成AIの要約ではなく公開MCPの検索結果を直接表示します。Colabと公開MCPの無料枠の利用制限が適用されます。
-
-2027-01-02：ChatGPTからの公開MCP検索、Geminiウェブ版のカスタムアプリ接続・検索、Google Colabの無料ランタイムからの検索を実機確認しました。同じ `search_utterances` 検索（`2030年代 発電実証`、上限3件）で同じ3発言を取得しました。Colabはアプリを識別するUser-Agentを送信するよう更新済みです。Cloudflareの保護・利用制限は変更していません。
-
-### 標準出力（公開MCP v2.6.0）
-
-標準出力は **時系列表・原文抜粋** の2部構成です。日付・種別、会議・資料名、発言者（所属・役職）、原文抜粋、公式出典URL・頁／索引単位を表示します。両方の欄で氏名の直後に所属・役職を併記します。概要・評価・利益相反判定は標準では行いません。
-
-発言者の帰属は会議別の出席者名簿・議事録に照合しました。発言当時の所属・役職を表示し、会議役職のみの場合は所属未確認、帰属が未確認の場合はその旨を表示します（推測による割当は行いません）。v2.6.0で発言IDを再生成したため旧発言IDは再検索が必要です。原文抜粋は部分抽出であり、書誌情報のみの資料に原文はありません。HTMLの頁は索引単位です。`report_markdown` に標準出力を返しますが、最終的なチャット表示はクライアントの動作・指示に依存します。
-
-### 公式用語集（公開リモート版 v2.6.0）
-
-経産省・文科省・資源エネルギー庁・原子力委員会・QST等の公式用語説明を独立カテゴリ `official_glossary` に追加しました。通常の `search` または `search_documents` のカテゴリ指定で検索できます。用語、発行機関、資料名、公表・更新日、原文（公開可能な場合）、公式URL・頁／索引を返します。中核資料を優先し、補足資料も収録します。定義本文の非収録資料は索引・書誌情報のみです。検索結果がないことは、公式定義が存在しないことを意味しません。
-
-| 公開リモート版 v2.6.1（2027-01-02 データ更新） | 収録数 |
+| 項目 | 収録数 |
 |---|---:|
-| 文書 | 756（全文抽出582・書誌のみ174） |
+| 文書 | 756 |
+| 全文抽出文書 | 582 |
+| 書誌・公式URLのみ | 174 |
 | 全文収録頁 | 7,181 |
 | 議事録発言 | 2,957（帰属未確認61） |
 | 公式用語資料 | 10（中核6・補足4） |
 | 用語索引 | 500（原文定義373・書誌のみ127） |
+| カテゴリ | 16 |
 
-**公開リモート版のコード・権利目録**: [remote-v2.6.0/](remote-v2.6.0/)、[JSON](remote-v2.6.0/rights_manifest.json)、[CSV](remote-v2.6.0/rights_manifest.csv) 。全文DB・PDF・非公開資料は公開Gitリポジトリに追加していません。
+2027-01-02：企業等の市場発表カテゴリ `market_announcements` 6文書を公開対象から除外。既存の原文ページ、発言・発言ID、用語集は維持。公的資金・投融資の構造化データは調査・監査中であり未公開。
 
-2027-01-02：公開リモート版から `market_announcements` の書誌情報6文書を除外しました。議事録・原文ページ・用語集・接続URLは変更ありません。公的資金・投融資情報の新規収録は監査中につき未公開です。
+**[現行データ目録](data/)** · [JSON](data/rights_manifest.json) · [CSV](data/rights_manifest.csv) · [スキーマ](data/schema.sql)
 
-### 自己ホスト版（従来の配布物 v2.1.3）
+`data/` は公開リモート版v2.6.1と自己ホスト版v2.6.1の共通目録です。`remote-v2.6.0/` は公開リモート実装の既存パス（v2.6.1更新済み）です。権利目録のschema_version 2.6.0はデータ構造のバージョンで、サービス版数とは別です。
 
-利用者は自分のPCでローカル実行できます。ローカル検索には公開用SQLite DBが必要です。自己ホスト用配布アーカイブには監査済み公開用DBを同梱します。ソースコード用アーカイブおよびGit履歴にはDBを含めません。原本・内部調査資料はどちらにも収録しません。
+## 検索例
 
----
+「2030年代の核融合発電実証に関する政府有識者会議の発言を、時系列で、発言者（当時の所属・役職）、原文抜粋、公式URLとページ番号付きで示してください。」
 
-## 従来の自己ホスト版 v2.1.3 の収録データと権利区分（`data/rights_manifest.json`）
+「原型炉」「Q値」「SBIR」は公式用語集の検索にも使えます。
 
-公開目録（`data/rights_manifest.json`, `data/rights_manifest.csv`）には**採用文書のみ（全752文書・全件公式HTTPS URL確認済）**を収録しています。原典URL未確認文書および重複ファイルは公開初版から除外しました。
+標準出力：時系列表、原文抜粋、該当する公式用語集。会議開催日・政策決定日・公表日・予定日を区別します。発言者は会議別名簿等で照合し、会議役職しか確認できない場合は所属未確認と表示します。HTMLは索引単位で、PDFのページとは異なります。AIの回答に示される体裁はクライアントと指示に依存します。
 
-| 区分 | 文書数 | 本文収録頁数 / 発言数 | 扱い |
-|---|---:|---:|---|
-| `full_text`（全文抽出収録） | **578** | 7,144 頁 / 2,729 発言 | 現行の省庁公式利用規約（PDL 1.0等）の `.go.jp` 政府公表資料のうち、第三者権利表記・外部提出資料を含まないもの |
-| `metadata_only`（書誌・URLのみ） | **174** | 0 頁（本文・FTS完全除外） | 民間企業・業界団体・執行団体（GIO等）・政党の資料、第三者権利表記・外部提出資料を含む政府会議配布資料 |
+## 公開リモート版
 
-※`data/schema.sql` に公開DBの厳格なスキーマを定義しています。公開Gitリポジトリにはコード・テスト・スキーマ・権利目録のみを収録し、SQLiteバイナリ（`*.db`）や原本PDFは含めません。
+Cloudflare Workers + D1の無料枠で認証なしのStreamable HTTP MCPを提供しています。全10ツールは読み取り専用。接続元別・全体の負荷制限を適用しており、HTTP 429の場合は Retry-After に従ってください。無料のMCP利用と各AIサービスの利用条件・料金は別です。稼働は保証しません。
 
----
+[公開リモートコード・検証手順](remote-v2.6.0/)
 
-## 提供ツール（全10種）
+## 自己ホスト版（v2.6.1）
 
-- 全ツールに `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` を設定。
-- `openWorldHint` は固定の同梱公開コーパスのみを検索し外部ネットワークアクセスを行わない設計のため既定 `false` としています（公開審査ガイドライン上「公開実体への検索」として `true` が推奨・要求される場合は環境変数 `MCP_OPEN_WORLD_HINT=true` で切替可能）。
-- `search` / `fetch` は OpenAI MCP 互換の `structuredContent` と有効な JSON 文字列（`content[0].text`）の双方を返却します（JSON途中切断は行わず、本文フィールド単位で切り詰めフラグ付き制御）。
+[自己ホスト版コードと手順](self-host-v2.6.1/) 。Python 3.10以上、SQLite、追加依存パッケージ不要。公開リモート版と同じ756文書、7,181頁、2,957発言、500用語の収録データに同期済みです。データベースを含む新版配布ZIPは準備済みですが、GitHub Releasesへの添付はまだ行っていません。ソースのみでは検索できません。公開リモート版と実装・ツールの返却形式は異なる場合があります。
 
----
+自己ホスト版は同一PC上のローカル接続専用です。直接インターネット公開しないでください。旧v2.1.3は[旧リリース](https://github.com/fusion2020jp/fusion-policy-public-mcp/releases/tag/v2.1.3)に固定し、旧版DBには旧版の目録を使用してください。ルートの従来Pythonコード・検証スクリプトは旧版向けで、新規利用者は上記の自己ホスト版フォルダを参照してください。
 
-## 自己ホスト用配布アーカイブ（Windows PowerShell）
+## 資料の権利・注意事項
 
-自己ホスト用ZIPを展開し、含まれている `fusion-policy-public-mcp` ディレクトリで以下を実行します。Python 3.10以上が必要です。
+`full_text` は利用条件を確認した資料から抽出・整形したテキストで、原本ではありません。図表やレイアウト、省略された箇所があります。`metadata_only` は書誌情報と公式URLのみで、本文や定義を含めません。検索結果にないことは、資料や定義が存在しないことを意味しません。必ず公式原典を確認してください。本ツールは事実・合法性の最終判定を行いません。
 
-```powershell
-$env:FUSION_PUBLIC_DB = (Resolve-Path .\data\fusion_public_v21.db).Path
-$env:EXPECTED_DB_SHA256 = "08a1cb28e3b0bfff6db90516588eda194a770979bbc04a836ceec7bb759be61c"
-python -O scripts/verify_public_db.py --db $env:FUSION_PUBLIC_DB --manifest data/rights_manifest.json --expected-sha256 $env:EXPECTED_DB_SHA256
-$env:HOST = "127.0.0.1"
-$env:PORT = "8080"
-python http_server.py
-```
+公開Gitリポジトリはコード、スキーマ、権利目録のみを収録します。SQLite DB、原本、非公開調査資料、秘密情報はGit履歴に追加しません。
 
-起動後、同一マシンに限り `http://127.0.0.1:8080/mcp` で接続できます。stdio対応MCPクライアントは `python fusion_public_mcp.py` をコマンドとし、同じ2つのDB環境変数を設定してください。自己ホスト版をこのままトンネルやインターネットに公開しないでください。リモート接続には上記の公開MCPを使用できます。
-
-## ローカル実行・検証
-
-```bash
-# 1. DB整合性・行単位マニフェスト監査（python -O でも無効化されない明示例外方式）
-python -O scripts/verify_public_db.py \
-  --db /path/to/fusion_public_v21.db \
-  --manifest data/rights_manifest.json \
-  --expected-sha256 <64-hex-sha256>
-
-# 2. HTTPサーバー起動（本番既定は EXPECTED_DB_SHA256 必須・Origin厳格許可リスト）
-FUSION_PUBLIC_DB=/path/to/fusion_public_v21.db \
-EXPECTED_DB_SHA256=<64-hex-sha256> \
-HOST=127.0.0.1 \
-python http_server.py
-
-# 3. 回帰・陰性テスト実行
-FUSION_PUBLIC_DB=/path/to/fusion_public_v21.db \
-python -m unittest discover -s tests -v
-```
-
----
-
-
-
-## ライセンス
-
-- 本リポジトリのコードおよびドキュメント: [MIT License](LICENSE)
-- 収録一次資料の著作権・利用条件: 各資料の発行者に帰属します。詳細は `data/rights_manifest.json` および [TERMS.md](TERMS.md) を参照してください。
+コード・文書：[MIT License](LICENSE)。一次資料の権利・利用条件は各発行者に帰属します。[現行目録](data/rights_manifest.json)。
