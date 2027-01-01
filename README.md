@@ -17,6 +17,12 @@
 
 Cloudflare Workers + D1 の無料枠で試験公開しています。全10ツールは読み取り専用です。大量アクセス対策のため、全体・接続元別の利用制限、検索負荷制限を適用しています。HTTP 429 の場合は Retry-After に従ってください。継続稼働は保証しません。ChatGPT公式ディレクトリには未登録です。
 
+### Google Colabで検索（コードのコピー不要）
+
+[**Google Colabで検索ノートブックを開く**](https://colab.research.google.com/github/fusion2020jp/fusion-policy-public-mcp/blob/main/notebooks/fusion_policy_search.ipynb) · [ノートブックのソース](notebooks/fusion_policy_search.ipynb)
+
+検索方法（議事録の発言・資料横断・公式用語集・IDから原文確認）とキーワード・件数を選び、検索セルの ▶ を押してください。初回はGoogleアカウントへのログインやランタイム接続が必要な場合があります。MCPの登録・APIキー・追加パッケージは不要です。生成AIの要約ではなく公開MCPの検索結果を直接表示します。Colabと公開MCPの無料枠の利用制限が適用されます。
+
 ### 標準出力（公開MCP v2.6.0）
 
 標準出力は **時系列表・原文抜粋** の2部構成です。日付・種別、会議・資料名、発言者（所属・役職）、原文抜粋、公式出典URL・頁／索引単位を表示します。両方の欄で氏名の直後に所属・役職を併記します。概要・評価・利益相反判定は標準では行いません。
