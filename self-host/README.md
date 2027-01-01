@@ -2,7 +2,7 @@
 
 公開リモート版と同じ基礎データ（756文書、7,181頁、2,957発言、500用語）と公的資金25採択・22法人・15出典を収録する版です。投融資情報は調査・網羅性監査中のため非公開です。空の互換用 investment_events テーブルにはレコードがありません。GitにはDBや原本を収録しません。
 
-Python 3.10以上（標準ライブラリのみ）。別途、監査済み `fusion_public_v270_r3.db` を取得する必要があります。DB同梱のGitHub Releasesへの添付は未実施です。
+Python 3.10以上（標準ライブラリのみ）。[自己ホスト版ZIP（SQLite DB同梱）](https://github.com/fusion2020jp/fusion-policy-public-mcp/releases/download/v2.7.0/fusion-policy-public-mcp-v2.7.0-self-host.zip) を展開し、DBとPythonファイルのあるフォルダで実行してください。
 
 Windows PowerShell:
 ```powershell

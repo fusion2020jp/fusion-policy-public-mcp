@@ -6,6 +6,6 @@
 
 - `funding_sources.json` / `funding_sources.csv`: 公的資金の15出典、来歴、権利区分
 - `funding_coverage.json` / `funding_coverage.csv`: 制度別カバレッジ（7行）
-- `schema-v2.7.0.sql`: 配布候補SQLiteのスキーマ（空の互換用投融資テーブルあり）。本番D1は派生検索列を保持し、投融資テーブル自体を作成しない。
+- `schema-v2.7.0.sql`: 配布版SQLiteのスキーマ（空の互換用投融資テーブルあり）。本番D1は派生検索列を保持し、投融資テーブル自体を作成しない。
 
 投融資は網羅性監査中のため公開対象外。旧 market_announcements の6文書も公開対象外。公的資金の出典には政府・行政機関公式資料と企業公式発表が含まれ、発表主体と行政確認状態を区別する。

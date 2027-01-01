@@ -1,3 +1,0 @@
-# Public remote v2.7.0-r3 release verification
-
-2027-01-02 JST. The additive funding-only migration, D1 row equality verification, deployment and production smoke tests succeeded via GitHub Actions. 756 documents, 7,181 pages, 2,957 utterances, 500 glossary entries, no market-announcement records or metadata-only pages. 25 awards, 22 organizations and 15 source records. The funding-only tables match the audited candidate exactly. Both /mcp and /mcp/gemini returned 14 read-only tools and the NEDO 499,000,000 JPY grant-decision record. The existing quota implementation is unchanged. The archive with investment data was not deployed. Real AI-client UI tests for this version are pending.

@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-02
 
-This repository describes the public remote edition v2.6.1. For its live terms see https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms. Historical self-host editions have their own bundled terms.
+This repository describes the public remote edition v2.7.0. For its live terms see https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms. Historical self-host editions have their own bundled terms.
 
 ## 1. Non-Affiliation Notice
 This service is an independent, unofficial public-source search MCP server. It is **not** operated by, endorsed by, or affiliated with the Cabinet Office (CAO), MEXT, METI, MOF, Cabinet Secretariat, Digital Agency, or any other government agency.

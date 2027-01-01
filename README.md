@@ -51,11 +51,13 @@ v2.6.1でChatGPT・Gemini・Colabの検索を実機確認した記録があり�
 
 Cloudflare Workers + D1の無料枠で認証なしのStreamable HTTP MCPを提供しています。全14ツールは読み取り専用。接続元別・全体の負荷制限を適用しており、HTTP 429の場合は Retry-After に従ってください。無料のMCP利用と各AIサービスの利用条件・料金は別です。稼働は保証しません。
 
-[公開リモートコード・検証手順](remote-v2.7.0/)
+[公開リモートコード・検証手順](remote/)
 
 ## 自己ホスト版（v2.7.0-r3）
 
-[自己ホスト用最新版コード・手順](self-host-v2.7.0/) 。Python 3.10以上、SQLite、追加依存不要。新しいDBを使用する場合のみ公的資金の検索が可能です。ソースのみでは検索できません。DB同梱ZIPのGitHub Releasesへの添付は未実施です。既存v2.6.1・v2.1.3のコードと配布物は旧版として保全しています。
+[自己ホスト版ZIP（SQLite DB同梱）](https://github.com/fusion2020jp/fusion-policy-public-mcp/releases/download/v2.7.0/fusion-policy-public-mcp-v2.7.0-self-host.zip) をダウンロードし、展開してから [起動手順](self-host/) を参照してください。Python 3.10以上で動作します。GitHubが自動生成する Source code にはDBが含まれません。
+
+ZIPのSHA-256は `20b40810ebc77250366f8e09fff0d7a6dd87235c15036f2b2b6dd1c078e55d68` です。
 
 自己ホスト版は同一PC上のローカル接続専用です。直接インターネット公開・トンネル起動は行わないでください。公開リモート版との返却形式等の差異があります。
 
