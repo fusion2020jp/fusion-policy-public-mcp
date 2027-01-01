@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.7.0] - 2027-01-02 (r3 public remote)
+- Added 7 public-funding tables only: 25 awards, 22 organizations, 15 sources, 7 coverage records.
+- Preserved the 756 documents, 7,181 pages, 2,957 utterances and 500 definitions/index terms. Kept market announcements and investment data out of the public service.
+- 14 read-only tools; existing quota gates and endpoint URLs retained.
+- Production D1 exact new-row verification and both HTTP endpoint smoke tests passed. Published remote and local source snapshots and funding source/coverage manifest. Self-host binary release and AI client UI confirmation pending.
+
 ## [2.6.1] - 2027-01-02 (Public remote / local self-host data sync)
 
 - Removed 6 market_announcements metadata-only records; 756 documents, 7,181 pages, 2,957 utterances and 500 glossary terms.

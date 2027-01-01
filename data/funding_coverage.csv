@@ -1,0 +1,8 @@
+id,coverage_id,funding_agency,funding_program,fiscal_year,call_round,official_award_count,recorded_award_count,corporate_number_verified_count,amount_verified_count,undisclosed_amount_count,unretrievable_docs_count,coverage_status,notes
+1,cov-mext-sbir-fusion-2023,文部科学省 (MEXT) / GIO,SBIRフェーズ3 核融合分野（第1回公募）,FY2022補正,2023年8月公募・10月選定（応募6件）,4,4,4,4,0,0,complete_for_call,公式公表4件全件収録（交付上限額確認済、実支出額は別途未公表）。2026-11-16 SG通過3件を funding_events に記録。
+2,cov-mext-sbir-admin-2023,文部科学省 (MEXT),SBIRフェーズ3 基金設置法人・核融合運営支援法人,FY2022補正,2023年3月・6月選定,2,2,2,2,0,0,complete_for_call,"GIO（3分野合計694.7億円）およびPwC核融合分野（399,006,691円・提案額、確定契約額/実支出額と分離）を収録。"
+3,cov-meti-demo-fy2025,経済産業省 資源エネルギー庁 / GIO,令和7年度補正 フュージョンエネルギー発電実証推進事業補助金,FY2025補正,2026年4月公募・8月条件付採択・11-12月企業正式採択発表,4,4,4,3,1,0,complete_for_call,GIO公式条件付採択4提案を時系列保持。3社の正式採択額（概算/確定区別）は企業発表として記録し行政採択日はNULL。
+4,cov-jst-ms10-2024-2025,科学技術振興機構 (JST),ムーンショット型研究開発事業 目標10,FY2024-FY2025,2024年度3件・2025年度7件,10,10,9,0,10,0,complete_for_call,全10PMプロジェクト収録（法人番号9/10確認済、光産業創成大学院大学のみNULL）。個別交付額はポータル上未公表。
+5,cov-nedo-dtsu-gx-sendo,NEDO,DTSU / GX / 先導研究プログラム（非核融合用途含む）,FY2023-FY2026,個別公式URL確認済5件,,5,5,3,2,0,partial_verified,DTSU/GX 3件の交付決定額（KF 499百万円・EX-Fusion 200百万円・LiSTie 200百万円）と助成事業年度・最終更新日を収録。先導研究Ⅲ-B1再委託先（NIMS・NIFS）追加済。NEDO全公募回悉皆は未完了。
+6,cov-public-investment-holdback,政府系金融機関・官民ファンド（投融資公開保留）,公的投融資（JIC/DBJ/大学系ファンド等）,2018-2026,網羅性監査中のため公開対象外,,0,0,0,0,0,held_back_pending_audit,投融資情報は網羅性監査中のため公開対象外（投融資専用ソース7件・専用法人6法人・イベントを物理除外。投融資実績が存在しないことを意味しません）。
+7,cov-gbiz-procurement-astep,Gビズインフォ / JST A-STEP・START / 会計検査院・行政事業レビュー,政府調達・A-STEP・START・実支出額決算（追加調査枠）,2018-2026,未悉皆,,0,0,0,0,0,not_yet_surveyed,GビズインフォCSV/API一括突合・A-STEP/START悉皆抽出・実支出額突合は次期拡充対象。

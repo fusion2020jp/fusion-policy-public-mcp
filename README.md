@@ -1,4 +1,4 @@
-# Fusion Policy Public MCP — v2.6.1
+# Fusion Policy Public MCP — v2.7.0（r3）
 
 日本のフュージョンエネルギー（核融合）政策の公開一次資料を検索・引用する、独立した非公式の読み取り専用MCPです。政府の公式サービスではありません。政策判断・評価の前に一次資料を確認するための検索基盤です。
 
@@ -10,11 +10,11 @@
 - **Gemini**：ウェブ版の設定 → Connected Apps → Custom apps で下記URLを指定（認証情報不要）。接続後、チャットで @ から選択。提供地域、年齢、アカウント、履歴設定等の条件があります。Googleの公式案内では米国・英語対応等の制限があるため、日本から利用できるとは限りません。[公式手順](https://support.google.com/gemini/answer/17209137)
   - URL: `https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/mcp/gemini`
 
-ChatGPT・Gemini・Colabで2027-01-02に検索を実機確認した記録があります。同じ議事録検索（2030年代 発電実証、上限3件）で同じ3発言を取得しました。ChatGPT公式アプリディレクトリへの登録・審査は未実施です。
+v2.6.1でChatGPT・Gemini・Colabの検索を実機確認した記録があります。v2.7.0の両MCP HTTP経路は本番検証済みですが、3クライアントの画面上での新機能実機確認は未実施です。同じ議事録検索（2030年代 発電実証、上限3件）で同じ3発言を取得しました。ChatGPT公式アプリディレクトリへの登録・審査は未実施です。
 
 [稼働確認](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/health) · [プライバシー](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/privacy) · [利用条件](https://fusion-policy-public-mcp.fusion-policy-verification.workers.dev/terms) · [お問い合わせ・訂正](https://github.com/fusion2020jp/fusion-policy-public-mcp/issues)
 
-## 現行の公開データ（v2.6.1）
+## 現行の公開データ（v2.7.0）
 
 | 項目 | 収録数 |
 |---|---:|
@@ -25,13 +25,17 @@ ChatGPT・Gemini・Colabで2027-01-02に検索を実機確認した記録があ�
 | 議事録発言 | 2,957（帰属未確認61） |
 | 公式用語資料 | 10（中核6・補足4） |
 | 用語索引 | 500（原文定義373・書誌のみ127） |
-| カテゴリ | 16 |
+| 一次資料カテゴリ | 16 |
+| 公的資金採択 | 25 |
+| 関連法人 | 22 |
+| 公的資金出典 | 15 |
+| 制度別カバレッジ | 7 |
 
-2027-01-02：企業等の市場発表カテゴリ `market_announcements` 6文書を公開対象から除外。既存の原文ページ、発言・発言ID、用語集は維持。公的資金・投融資の構造化データは調査・監査中であり未公開。
+2027-01-02：企業等の市場発表カテゴリ `market_announcements` 6文書を公開対象から除外。既存の原文ページ、発言・発言ID、用語集は維持。v2.7.0では公的資金の構造化データを追加しました。公的投融資は網羅性監査中のため引き続き公開対象外です。企業公式発表と行政確認済み情報、概算・確定、交付上限・交付決定額・実支出を区別します。
 
-**[現行データ目録](data/)** · [JSON](data/rights_manifest.json) · [CSV](data/rights_manifest.csv) · [スキーマ](data/schema.sql)
+**[現行データ目録](data/)** · [JSON](data/rights_manifest.json) · [CSV](data/rights_manifest.csv) · [SQLiteスキーマ](data/schema-v2.7.0.sql) · [資金出典](data/funding_sources.json) · [制度別カバレッジ](data/funding_coverage.csv)
 
-`data/` は公開リモート版v2.6.1と自己ホスト版v2.6.1の共通目録です。`remote-v2.6.0/` は公開リモート実装の既存パス（v2.6.1更新済み）です。権利目録のschema_version 2.6.0はデータ構造のバージョンで、サービス版数とは別です。
+`data/` は公開目録です。既存の756文書の権利目録は変更していません。新規資金の出典・カバレッジは独立ファイルに収録しています。
 
 ## 検索例
 
@@ -39,19 +43,21 @@ ChatGPT・Gemini・Colabで2027-01-02に検索を実機確認した記録があ�
 
 「原型炉」「Q値」「SBIR」は公式用語集の検索にも使えます。
 
+新機能の例：「NEDOの核融合関連の公的資金について、交付決定額と金額種別、出典、行政確認状況を示し、非公表は0円としないでください。」　検索ツール：`search_public_funding`、`get_organization_funding`、`get_funding_coverage`、`search_glossary`。
+
 標準出力：時系列表、原文抜粋、該当する公式用語集。会議開催日・政策決定日・公表日・予定日を区別します。発言者は会議別名簿等で照合し、会議役職しか確認できない場合は所属未確認と表示します。HTMLは索引単位で、PDFのページとは異なります。AIの回答に示される体裁はクライアントと指示に依存します。
 
 ## 公開リモート版
 
-Cloudflare Workers + D1の無料枠で認証なしのStreamable HTTP MCPを提供しています。全10ツールは読み取り専用。接続元別・全体の負荷制限を適用しており、HTTP 429の場合は Retry-After に従ってください。無料のMCP利用と各AIサービスの利用条件・料金は別です。稼働は保証しません。
+Cloudflare Workers + D1の無料枠で認証なしのStreamable HTTP MCPを提供しています。全14ツールは読み取り専用。接続元別・全体の負荷制限を適用しており、HTTP 429の場合は Retry-After に従ってください。無料のMCP利用と各AIサービスの利用条件・料金は別です。稼働は保証しません。
 
-[公開リモートコード・検証手順](remote-v2.6.0/)
+[公開リモートコード・検証手順](remote-v2.7.0/)
 
-## 自己ホスト版（v2.6.1）
+## 自己ホスト版（v2.7.0-r3）
 
-[自己ホスト版コードと手順](self-host-v2.6.1/) 。Python 3.10以上、SQLite、追加依存パッケージ不要。公開リモート版と同じ756文書、7,181頁、2,957発言、500用語の収録データに同期済みです。データベースを含む新版配布ZIPは準備済みですが、GitHub Releasesへの添付はまだ行っていません。ソースのみでは検索できません。公開リモート版と実装・ツールの返却形式は異なる場合があります。
+[自己ホスト用最新版コード・手順](self-host-v2.7.0/) 。Python 3.10以上、SQLite、追加依存不要。新しいDBを使用する場合のみ公的資金の検索が可能です。ソースのみでは検索できません。DB同梱ZIPのGitHub Releasesへの添付は未実施です。既存v2.6.1・v2.1.3のコードと配布物は旧版として保全しています。
 
-自己ホスト版は同一PC上のローカル接続専用です。直接インターネット公開しないでください。旧v2.1.3は[旧リリース](https://github.com/fusion2020jp/fusion-policy-public-mcp/releases/tag/v2.1.3)に固定し、旧版DBには旧版の目録を使用してください。ルートの従来Pythonコード・検証スクリプトは旧版向けで、新規利用者は上記の自己ホスト版フォルダを参照してください。
+自己ホスト版は同一PC上のローカル接続専用です。直接インターネット公開・トンネル起動は行わないでください。公開リモート版との返却形式等の差異があります。
 
 ## 資料の権利・注意事項
 
